@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptostack"
+version = "0.1.0"
+description = "Hybrid ML + deterministic recovery of AES/ChaCha20 keys from decayed RAM dumps"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "numba>=0.59", "scikit-learn>=1.4", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "cryptography>=42"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,1200 @@
+{
+ "meta": {
+  "time": "2026-12-11 08:56",
+  "model_trained": "2026-12-06T16:51:17",
+  "threshold": 0.9,
+  "dumps": 50,
+  "dumps_by_vm": {
+   "cs-debian": 35,
+   "cs-fedora": 15
+  },
+  "scanned": 30,
+  "minutes": 430.1
+ },
+ "summary": {
+  "none": {
+   "dumps": 50,
+   "keys_detectable": 232,
+   "keys_recovered": 232,
+   "artifacts_total": 404,
+   "artifacts_stage1": 404,
+   "windows": 334604481,
+   "candidates": 69778,
+   "nonzero_MB": 40884.99999999998,
+   "wrong_aes": 0,
+   "unlabeled_aes": 456,
+   "unlabeled_chacha": 300,
+   "by_algo": {
+    "aes256": [
+     182,
+     182
+    ],
+    "chacha20": [
+     33,
+     33
+    ],
+    "aes128": [
+     17,
+     17
+    ]
+   },
+   "by_impl": {
+    "dm-crypt": [
+     168,
+     168
+    ],
+    "openssl": [
+     21,
+     21
+    ],
+    "py": [
+     43,
+     43
+    ]
+   },
+   "seconds": 16428.399999999998,
+   "chacha": {
+    "keys": 33,
+    "located": 33,
+    "exact": 33,
+    "k_le16": 33,
+    "k_le24": 33,
+    "k_le32": 33,
+    "copies": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "oracle_found": 33,
+    "oracle_cands": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "candidates_per_MB": 1.707
+  },
+  "sym:0.01": {
+   "dumps": 50,
+   "keys_detectable": 232,
+   "keys_recovered": 204,
+   "artifacts_total": 404,
+   "artifacts_stage1": 404,
+   "windows": 334604481,
+   "candidates": 100907,
+   "nonzero_MB": 40884.99999999998,
+   "wrong_aes": 0,
+   "unlabeled_aes": 456,
+   "unlabeled_chacha": 449,
+   "by_algo": {
+    "aes256": [
+     182,
+     182
+    ],
+    "chacha20": [
+     5,
+     33
+    ],
+    "aes128": [
+     17,
+     17
+    ]
+   },
+   "by_impl": {
+    "dm-crypt": [
+     168,
+     168
+    ],
+    "openssl": [
+     21,
+     21
+    ],
+    "py": [
+     15,
+     43
+    ]
+   },
+   "seconds": 17279.8,
+   "chacha": {
+    "keys": 33,
+    "located": 33,
+    "exact": 2,
+    "k_le16": 31,
+    "k_le24": 31,
+    "k_le32": 31,
+    "copies": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "oracle_found": 33,
+    "oracle_cands": [
+     16,
+     24,
+     23,
+     3,
+     5,
+     859,
+     1256,
+     5,
+     1,
+     10,
+     7,
+     3,
+     3,
+     2,
+     22185,
+     6,
+     1,
+     294,
+     4,
+     4,
+     23,
+     4,
+     2,
+     1828,
+     17,
+     54,
+     675,
+     84,
+     6,
+     15,
+     81,
+     22,
+     14
+    ]
+   },
+   "candidates_per_MB": 2.468
+  },
+  "sym:0.03": {
+   "dumps": 50,
+   "keys_detectable": 232,
+   "keys_recovered": 191,
+   "artifacts_total": 404,
+   "artifacts_stage1": 404,
+   "windows": 334604481,
+   "candidates": 156634,
+   "nonzero_MB": 40884.99999999998,
+   "wrong_aes": 0,
+   "unlabeled_aes": 447,
+   "unlabeled_chacha": 535,
+   "by_algo": {
+    "aes256": [
+     173,
+     182
+    ],
+    "chacha20": [
+     1,
+     33
+    ],
+    "aes128": [
+     17,
+     17
+    ]
+   },
+   "by_impl": {
+    "dm-crypt": [
+     160,
+     168
+    ],
+    "openssl": [
+     21,
+     21
+    ],
+    "py": [
+     10,
+     43
+    ]
+   },
+   "seconds": 17563.600000000002,
+   "chacha": {
+    "keys": 33,
+    "located": 33,
+    "exact": 1,
+    "k_le16": 22,
+    "k_le24": 28,
+    "k_le32": 28,
+    "copies": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "oracle_found": 18,
+    "oracle_cands": [
+     8648,
+     12136,
+     79,
+     722,
+     3017,
+     2473,
+     3805,
+     13124,
+     1,
+     4183,
+     584,
+     42153,
+     24107,
+     39047,
+     3223,
+     1489,
+     1529,
+     27969
+    ]
+   },
+   "candidates_per_MB": 3.831
+  },
+  "asym0:0.10": {
+   "dumps": 50,
+   "keys_detectable": 232,
+   "keys_recovered": 98,
+   "artifacts_total": 404,
+   "artifacts_stage1": 404,
+   "windows": 334604481,
+   "candidates": 109111,
+   "nonzero_MB": 40884.99999999998,
+   "wrong_aes": 0,
+   "unlabeled_aes": 297,
+   "unlabeled_chacha": 483,
+   "by_algo": {
+    "aes256": [
+     80,
+     182
+    ],
+    "chacha20": [
+     5,
+     33
+    ],
+    "aes128": [
+     13,
+     17
+    ]
+   },
+   "by_impl": {
+    "dm-crypt": [
+     69,
+     168
+    ],
+    "openssl": [
+     16,
+     21
+    ],
+    "py": [
+     13,
+     43
+    ]
+   },
+   "seconds": 17620.8,
+   "chacha": {
+    "keys": 33,
+    "located": 33,
+    "exact": 5,
+    "k_le16": 9,
+    "k_le24": 9,
+    "k_le32": 11,
+    "copies": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "oracle_found": 18,
+    "oracle_cands": [
+     14,
+     1729,
+     1863,
+     1,
+     17754,
+     183,
+     1,
+     178,
+     3983,
+     3,
+     48786,
+     169,
+     9,
+     244,
+     1,
+     7,
+     1,
+     1
+    ]
+   },
+   "candidates_per_MB": 2.669
+  }
+ },
+ "by_vm": {
+  "cs-debian": {
+   "none": {
+    "dumps": 35,
+    "keys_detectable": 166,
+    "keys_recovered": 166,
+    "artifacts_total": 292,
+    "artifacts_stage1": 292,
+    "windows": 214673270,
+    "candidates": 39489,
+    "nonzero_MB": 26230.999999999985,
+    "wrong_aes": 0,
+    "unlabeled_aes": 307,
+    "unlabeled_chacha": 119,
+    "by_algo": {
+     "aes256": [
+      130,
+      130
+     ],
+     "chacha20": [
+      22,
+      22
+     ],
+     "aes128": [
+      14,
+      14
+     ]
+    },
+    "by_impl": {
+     "dm-crypt": [
+      122,
+      122
+     ],
+     "openssl": [
+      17,
+      17
+     ],
+     "py": [
+      27,
+      27
+     ]
+    },
+    "seconds": 9104.2,
+    "chacha": {
+     "keys": 22,
+     "located": 22,
+     "exact": 22,
+     "k_le16": 22,
+     "k_le24": 22,
+     "k_le32": 22,
+     "copies": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "oracle_found": 22,
+     "oracle_cands": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "candidates_per_MB": 1.505
+   },
+   "sym:0.01": {
+    "dumps": 35,
+    "keys_detectable": 166,
+    "keys_recovered": 149,
+    "artifacts_total": 292,
+    "artifacts_stage1": 292,
+    "windows": 214673270,
+    "candidates": 55908,
+    "nonzero_MB": 26230.999999999985,
+    "wrong_aes": 0,
+    "unlabeled_aes": 307,
+    "unlabeled_chacha": 174,
+    "by_algo": {
+     "aes256": [
+      130,
+      130
+     ],
+     "chacha20": [
+      5,
+      22
+     ],
+     "aes128": [
+      14,
+      14
+     ]
+    },
+    "by_impl": {
+     "dm-crypt": [
+      122,
+      122
+     ],
+     "openssl": [
+      17,
+      17
+     ],
+     "py": [
+      10,
+      27
+     ]
+    },
+    "seconds": 9568.699999999999,
+    "chacha": {
+     "keys": 22,
+     "located": 22,
+     "exact": 2,
+     "k_le16": 21,
+     "k_le24": 21,
+     "k_le32": 21,
+     "copies": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "oracle_found": 22,
+     "oracle_cands": [
+      16,
+      24,
+      23,
+      3,
+      5,
+      859,
+      1256,
+      5,
+      1,
+      10,
+      7,
+      3,
+      3,
+      2,
+      22185,
+      6,
+      1,
+      294,
+      4,
+      4,
+      23,
+      4
+     ]
+    },
+    "candidates_per_MB": 2.131
+   },
+   "sym:0.03": {
+    "dumps": 35,
+    "keys_detectable": 166,
+    "keys_recovered": 140,
+    "artifacts_total": 292,
+    "artifacts_stage1": 292,
+    "windows": 214673270,
+    "candidates": 86136,
+    "nonzero_MB": 26230.999999999985,
+    "wrong_aes": 0,
+    "unlabeled_aes": 301,
+    "unlabeled_chacha": 244,
+    "by_algo": {
+     "aes256": [
+      125,
+      130
+     ],
+     "chacha20": [
+      1,
+      22
+     ],
+     "aes128": [
+      14,
+      14
+     ]
+    },
+    "by_impl": {
+     "dm-crypt": [
+      117,
+      122
+     ],
+     "openssl": [
+      17,
+      17
+     ],
+     "py": [
+      6,
+      27
+     ]
+    },
+    "seconds": 9697.1,
+    "chacha": {
+     "keys": 22,
+     "located": 22,
+     "exact": 1,
+     "k_le16": 14,
+     "k_le24": 18,
+     "k_le32": 18,
+     "copies": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "oracle_found": 13,
+     "oracle_cands": [
+      8648,
+      12136,
+      79,
+      722,
+      3017,
+      2473,
+      3805,
+      13124,
+      1,
+      4183,
+      584,
+      42153,
+      24107
+     ]
+    },
+    "candidates_per_MB": 3.284
+   },
+   "asym0:0.10": {
+    "dumps": 35,
+    "keys_detectable": 166,
+    "keys_recovered": 69,
+    "artifacts_total": 292,
+    "artifacts_stage1": 292,
+    "windows": 214673270,
+    "candidates": 59147,
+    "nonzero_MB": 26230.999999999985,
+    "wrong_aes": 0,
+    "unlabeled_aes": 204,
+    "unlabeled_chacha": 234,
+    "by_algo": {
+     "aes256": [
+      56,
+      130
+     ],
+     "chacha20": [
+      2,
+      22
+     ],
+     "aes128": [
+      11,
+      14
+     ]
+    },
+    "by_impl": {
+     "dm-crypt": [
+      49,
+      122
+     ],
+     "openssl": [
+      13,
+      17
+     ],
+     "py": [
+      7,
+      27
+     ]
+    },
+    "seconds": 9697.300000000003,
+    "chacha": {
+     "keys": 22,
+     "located": 22,
+     "exact": 2,
+     "k_le16": 5,
+     "k_le24": 5,
+     "k_le32": 6,
+     "copies": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "oracle_found": 13,
+     "oracle_cands": [
+      14,
+      1729,
+      1863,
+      1,
+      17754,
+      183,
+      1,
+      178,
+      3983,
+      3,
+      48786,
+      169,
+      9
+     ]
+    },
+    "candidates_per_MB": 2.255
+   }
+  },
+  "cs-fedora": {
+   "none": {
+    "dumps": 15,
+    "keys_detectable": 66,
+    "keys_recovered": 66,
+    "artifacts_total": 112,
+    "artifacts_stage1": 112,
+    "windows": 119931211,
+    "candidates": 30289,
+    "nonzero_MB": 14654.000000000002,
+    "wrong_aes": 0,
+    "unlabeled_aes": 149,
+    "unlabeled_chacha": 181,
+    "by_algo": {
+     "aes256": [
+      52,
+      52
+     ],
+     "chacha20": [
+      11,
+      11
+     ],
+     "aes128": [
+      3,
+      3
+     ]
+    },
+    "by_impl": {
+     "py": [
+      16,
+      16
+     ],
+     "dm-crypt": [
+      46,
+      46
+     ],
+     "openssl": [
+      4,
+      4
+     ]
+    },
+    "seconds": 7324.2,
+    "chacha": {
+     "keys": 11,
+     "located": 11,
+     "exact": 11,
+     "k_le16": 11,
+     "k_le24": 11,
+     "k_le32": 11,
+     "copies": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "oracle_found": 11,
+     "oracle_cands": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "candidates_per_MB": 2.067
+   },
+   "sym:0.01": {
+    "dumps": 15,
+    "keys_detectable": 66,
+    "keys_recovered": 55,
+    "artifacts_total": 112,
+    "artifacts_stage1": 112,
+    "windows": 119931211,
+    "candidates": 44999,
+    "nonzero_MB": 14654.000000000002,
+    "wrong_aes": 0,
+    "unlabeled_aes": 149,
+    "unlabeled_chacha": 275,
+    "by_algo": {
+     "aes256": [
+      52,
+      52
+     ],
+     "chacha20": [
+      0,
+      11
+     ],
+     "aes128": [
+      3,
+      3
+     ]
+    },
+    "by_impl": {
+     "py": [
+      5,
+      16
+     ],
+     "dm-crypt": [
+      46,
+      46
+     ],
+     "openssl": [
+      4,
+      4
+     ]
+    },
+    "seconds": 7711.099999999999,
+    "chacha": {
+     "keys": 11,
+     "located": 11,
+     "exact": 0,
+     "k_le16": 10,
+     "k_le24": 10,
+     "k_le32": 10,
+     "copies": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "oracle_found": 11,
+     "oracle_cands": [
+      2,
+      1828,
+      17,
+      54,
+      675,
+      84,
+      6,
+      15,
+      81,
+      22,
+      14
+     ]
+    },
+    "candidates_per_MB": 3.071
+   },
+   "sym:0.03": {
+    "dumps": 15,
+    "keys_detectable": 66,
+    "keys_recovered": 51,
+    "artifacts_total": 112,
+    "artifacts_stage1": 112,
+    "windows": 119931211,
+    "candidates": 70498,
+    "nonzero_MB": 14654.000000000002,
+    "wrong_aes": 0,
+    "unlabeled_aes": 146,
+    "unlabeled_chacha": 291,
+    "by_algo": {
+     "aes256": [
+      48,
+      52
+     ],
+     "chacha20": [
+      0,
+      11
+     ],
+     "aes128": [
+      3,
+      3
+     ]
+    },
+    "by_impl": {
+     "py": [
+      4,
+      16
+     ],
+     "dm-crypt": [
+      43,
+      46
+     ],
+     "openssl": [
+      4,
+      4
+     ]
+    },
+    "seconds": 7866.499999999998,
+    "chacha": {
+     "keys": 11,
+     "located": 11,
+     "exact": 0,
+     "k_le16": 8,
+     "k_le24": 10,
+     "k_le32": 10,
+     "copies": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "oracle_found": 5,
+     "oracle_cands": [
+      39047,
+      3223,
+      1489,
+      1529,
+      27969
+     ]
+    },
+    "candidates_per_MB": 4.811
+   },
+   "asym0:0.10": {
+    "dumps": 15,
+    "keys_detectable": 66,
+    "keys_recovered": 29,
+    "artifacts_total": 112,
+    "artifacts_stage1": 112,
+    "windows": 119931211,
+    "candidates": 49964,
+    "nonzero_MB": 14654.000000000002,
+    "wrong_aes": 0,
+    "unlabeled_aes": 93,
+    "unlabeled_chacha": 249,
+    "by_algo": {
+     "aes256": [
+      24,
+      52
+     ],
+     "chacha20": [
+      3,
+      11
+     ],
+     "aes128": [
+      2,
+      3
+     ]
+    },
+    "by_impl": {
+     "py": [
+      6,
+      16
+     ],
+     "dm-crypt": [
+      20,
+      46
+     ],
+     "openssl": [
+      3,
+      4
+     ]
+    },
+    "seconds": 7923.499999999999,
+    "chacha": {
+     "keys": 11,
+     "located": 11,
+     "exact": 3,
+     "k_le16": 4,
+     "k_le24": 4,
+     "k_le32": 5,
+     "copies": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "oracle_found": 5,
+     "oracle_cands": [
+      244,
+      1,
+      7,
+      1,
+      1
+     ]
+    },
+    "candidates_per_MB": 3.41
+   }
+  }
+ },
+ "keyless": [
+  {
+   "name": "cs-debian_20261205-193739_s00_r07",
+   "vm": "cs-debian",
+   "exit_before": true,
+   "keys_planted": 7
+  },
+  {
+   "name": "cs-debian_20261205-201317_s00_r02",
+   "vm": "cs-debian",
+   "exit_before": true,
+   "keys_planted": 8
+  },
+  {
+   "name": "cs-debian_20261205-201317_s00_r09",
+   "vm": "cs-debian",
+   "exit_before": true,
+   "keys_planted": 10
+  },
+  {
+   "name": "cs-debian_20261211-003634_s00_r05",
+   "vm": "cs-debian",
+   "exit_before": true,
+   "keys_planted": 7
+  },
+  {
+   "name": "cs-debian_20261211-003634_s00_r08",
+   "vm": "cs-debian",
+   "exit_before": true,
+   "keys_planted": 5
+  },
+  {
+   "name": "cs-fedora_20261211-012316_s00_r06",
+   "vm": "cs-fedora",
+   "exit_before": true,
+   "keys_planted": 3
+  }
+ ]
+}
