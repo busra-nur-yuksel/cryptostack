@@ -1,0 +1,256 @@
+{
+ "none": {
+  "keys_detectable": 71,
+  "keys_recovered": 71,
+  "artifacts": 77,
+  "artifacts_candidate": 77,
+  "findings": 80,
+  "findings_unlabeled": 9,
+  "wrong_aes_keys": 0,
+  "windows": 3249946,
+  "candidates": 788,
+  "seconds": 58.2,
+  "by_algo": {
+   "chacha20": [
+    12,
+    12
+   ],
+   "aes256": [
+    35,
+    35
+   ],
+   "aes128": [
+    24,
+    24
+   ]
+  },
+  "unlabeled_by_algo": {
+   "aes256": 10,
+   "chacha20": 1
+  },
+  "chacha": {
+   "keys": 12,
+   "located": 12,
+   "exact": 12,
+   "k_le16": 12,
+   "k_le32": 12,
+   "copies": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "oracle_found": 12,
+   "oracle_cands": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "sym:0.01": {
+  "keys_detectable": 71,
+  "keys_recovered": 60,
+  "artifacts": 77,
+  "artifacts_candidate": 77,
+  "findings": 83,
+  "findings_unlabeled": 12,
+  "wrong_aes_keys": 0,
+  "windows": 3249946,
+  "candidates": 8471,
+  "seconds": 75.6,
+  "by_algo": {
+   "chacha20": [
+    12,
+    1
+   ],
+   "aes256": [
+    35,
+    35
+   ],
+   "aes128": [
+    24,
+    24
+   ]
+  },
+  "unlabeled_by_algo": {
+   "aes256": 10,
+   "chacha20": 4
+  },
+  "chacha": {
+   "keys": 12,
+   "located": 12,
+   "exact": 1,
+   "k_le16": 11,
+   "k_le32": 11,
+   "copies": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "oracle_found": 12,
+   "oracle_cands": [
+    2,
+    83,
+    10,
+    4,
+    32,
+    27,
+    8,
+    1,
+    7,
+    3,
+    94,
+    32654
+   ]
+  }
+ },
+ "sym:0.03": {
+  "keys_detectable": 71,
+  "keys_recovered": 58,
+  "artifacts": 77,
+  "artifacts_candidate": 77,
+  "findings": 86,
+  "findings_unlabeled": 16,
+  "wrong_aes_keys": 0,
+  "windows": 3249946,
+  "candidates": 23678,
+  "seconds": 132.7,
+  "by_algo": {
+   "chacha20": [
+    12,
+    0
+   ],
+   "aes256": [
+    35,
+    34
+   ],
+   "aes128": [
+    24,
+    24
+   ]
+  },
+  "unlabeled_by_algo": {
+   "aes256": 9,
+   "chacha20": 9
+  },
+  "chacha": {
+   "keys": 12,
+   "located": 12,
+   "exact": 0,
+   "k_le16": 8,
+   "k_le32": 10,
+   "copies": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "oracle_found": 8,
+   "oracle_cands": [
+    556,
+    59831,
+    9,
+    181,
+    15009,
+    32800,
+    407,
+    37368
+   ]
+  }
+ },
+ "asym0:0.10": {
+  "keys_detectable": 71,
+  "keys_recovered": 31,
+  "artifacts": 77,
+  "artifacts_candidate": 77,
+  "findings": 47,
+  "findings_unlabeled": 5,
+  "wrong_aes_keys": 0,
+  "windows": 3249946,
+  "candidates": 6465,
+  "seconds": 165.0,
+  "by_algo": {
+   "chacha20": [
+    12,
+    1
+   ],
+   "aes256": [
+    35,
+    15
+   ],
+   "aes128": [
+    24,
+    15
+   ]
+  },
+  "chacha": {
+   "keys": 12,
+   "located": 12,
+   "exact": 1,
+   "k_le16": 1,
+   "k_le32": 1,
+   "copies": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "oracle_found": 6,
+   "oracle_cands": [
+    1216,
+    65440,
+    27166,
+    2214,
+    1,
+    7785
+   ]
+  },
+  "unlabeled_by_algo": {
+   "chacha20": 3,
+   "aes256": 2
+  }
+ }
+}
