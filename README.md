@@ -16,9 +16,9 @@ Two-stage hybrid recovery of AES-128, AES-256 and ChaCha20 keys from RAM images 
 - [x] H5/H6: baseline re-implementations (aeskeyfind 1.0, findaes 1.2, McLaren et al. 2019), comparison on identical decayed memory, independent reference for precision, throughput (1/4/16 GB), E7 copy-count experiment, plots (`vm/h5_h6_test.ps1`)
 - [x] E6 "are the scores memorised?": real-only vs synthetic-only training, feature-group ablation (`experiments/e6_ablasyon.py`)
 - [x] Multi-core throughput (`scripts/hiz_paralel.py`)
-- [ ] E1 full decay curve 0-35 %, M1-M4, 5 seeds (`experiments/e1_bozulma_egrisi.py`) - running
-- [ ] E8 real verifier: captured OpenSSH chacha20-poly1305 session (`experiments/e8_openssh.py`)
-- [ ] E2 false positives on external memory images (NIST CFReDS)
+- [x] E1 full decay curve 0-35 %, M1-M4, 5 seeds (`experiments/e1_bozulma_egrisi.py`)
+- [x] E8 real verifier: captured OpenSSH chacha20-poly1305 session (`experiments/e8_openssh.py`)
+- [x] E2 false positives on external memory images, NIST CFReDS (`experiments/e2_harici.py`)
 - Future work: E5 key reconstruction for heavy decay
 
 Turkish run guide: `docs/EGITIM_VE_TEST.md`. Smoke test without real data: `scripts/make_demo_data.py`.
