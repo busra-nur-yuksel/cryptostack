@@ -1,0 +1,908 @@
+{
+ "conditions": [
+  "none",
+  "sym:0.01",
+  "sym:0.03"
+ ],
+ "seed": 0,
+ "images": [
+  {
+   "image": "boomer-win2003-2006-03-17.img",
+   "file_bytes": 1065246720,
+   "nonzero_bytes": 512090112,
+   "seconds": 861.3,
+   "ref_aes": [
+    {
+     "algo": "aes128",
+     "key": "e64a783454c7d1e34f6943ad4b5dc5a4",
+     "vars": [
+      "enc"
+     ],
+     "phys": 110379572
+    },
+    {
+     "algo": "aes256",
+     "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+     "vars": [
+      "enc"
+     ],
+     "phys": 1001873700
+    }
+   ],
+   "ref_chacha": [],
+   "aeskeyfind": [
+    {
+     "algo": "aes128",
+     "key": "e64a783454c7d1e34f6943ad4b5dc5a4",
+     "phys": 110379572
+    },
+    {
+     "algo": "aes256",
+     "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+     "phys": 1001873700
+    }
+   ],
+   "conditions": {
+    "none": {
+     "n_cand": 1384,
+     "cand_per_mb": 2.834,
+     "seconds": 166.2,
+     "aes_found": 2,
+     "aes_exact_schedule": 2,
+     "aes_unverified": [],
+     "aes_wrong": null,
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes128",
+       "key": "e64a783454c7d1e34f6943ad4b5dc5a4",
+       "vars": [
+        "enc"
+       ],
+       "phys": 110379572,
+       "dist": 0.0
+      },
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 1001873700,
+       "dist": 0.0
+      }
+     ],
+     "chacha_raw": 1,
+     "chacha_text_filtered": 1,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": null,
+     "chacha_filtered_examples": [
+      {
+       "key": "73206f70656e696e672061206b65792074616767656420617320425245414b20",
+       "ascii": "s opening a key tagged as BREAK ",
+       "phys": 6198600
+      }
+     ],
+     "chacha_kept_list": [],
+     "akf_found": 2,
+     "akf_and_cs": 2,
+     "akf_only": 0,
+     "cs_only": 0
+    },
+    "sym:0.01": {
+     "n_cand": 1314,
+     "cand_per_mb": 2.691,
+     "seconds": 197.8,
+     "aes_found": 2,
+     "aes_exact_schedule": 2,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes128",
+       "key": "e64a783454c7d1e34f6943ad4b5dc5a4",
+       "vars": [
+        "enc"
+       ],
+       "phys": 110379572,
+       "dist": 0.0135
+      },
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 1001873700,
+       "dist": 0.0083
+      }
+     ],
+     "chacha_raw": 1,
+     "chacha_text_filtered": 1,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [
+      {
+       "key": "73206f70656c696e672061206b65792074616767654420617320425245414b20",
+       "ascii": "s opeling a key taggeD as BREAK ",
+       "phys": 6198600
+      }
+     ],
+     "chacha_kept_list": []
+    },
+    "sym:0.03": {
+     "n_cand": 1567,
+     "cand_per_mb": 3.209,
+     "seconds": 221.4,
+     "aes_found": 2,
+     "aes_exact_schedule": 2,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes128",
+       "key": "e64a783454c7d1e34f6943ad4b5dc5a4",
+       "vars": [
+        "enc"
+       ],
+       "phys": 110379572,
+       "dist": 0.0312
+      },
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 1001873700,
+       "dist": 0.0292
+      }
+     ],
+     "chacha_raw": 0,
+     "chacha_text_filtered": 0,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [],
+     "chacha_kept_list": []
+    }
+   }
+  },
+  {
+   "image": "boomer-win2k-2006-02-27-0824.img",
+   "file_bytes": 1065246720,
+   "nonzero_bytes": 1066278912,
+   "seconds": 1240.7,
+   "ref_aes": [],
+   "ref_chacha": [],
+   "aeskeyfind": [],
+   "conditions": {
+    "none": {
+     "n_cand": 1565,
+     "cand_per_mb": 1.539,
+     "seconds": 256.9,
+     "aes_found": 0,
+     "aes_exact_schedule": 0,
+     "aes_unverified": [],
+     "aes_wrong": null,
+     "aes_ref_missed": 0,
+     "aes": [],
+     "chacha_raw": 0,
+     "chacha_text_filtered": 0,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": null,
+     "chacha_filtered_examples": [],
+     "chacha_kept_list": [],
+     "akf_found": 0,
+     "akf_and_cs": 0,
+     "akf_only": 0,
+     "cs_only": 0
+    },
+    "sym:0.01": {
+     "n_cand": 1967,
+     "cand_per_mb": 1.934,
+     "seconds": 293.0,
+     "aes_found": 0,
+     "aes_exact_schedule": 0,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [],
+     "chacha_raw": 0,
+     "chacha_text_filtered": 0,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [],
+     "chacha_kept_list": []
+    },
+    "sym:0.03": {
+     "n_cand": 2979,
+     "cand_per_mb": 2.93,
+     "seconds": 309.1,
+     "aes_found": 0,
+     "aes_exact_schedule": 0,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [],
+     "chacha_raw": 0,
+     "chacha_text_filtered": 0,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [],
+     "chacha_kept_list": []
+    }
+   }
+  },
+  {
+   "image": "vista-beta2.img",
+   "file_bytes": 1065250816,
+   "nonzero_bytes": 1066283008,
+   "seconds": 1285.7,
+   "ref_aes": [
+    {
+     "algo": "aes128",
+     "key": "0a29b1bf907d42a20a1f49db7a0b3c82",
+     "vars": [
+      "enc"
+     ],
+     "phys": 935103172
+    },
+    {
+     "algo": "aes128",
+     "key": "5a8ab2ef2174e938d25aef7b597fbe89",
+     "vars": [
+      "enc"
+     ],
+     "phys": 1056950528
+    },
+    {
+     "algo": "aes128",
+     "key": "689d2389941d23b1d58fbafceda5d830",
+     "vars": [
+      "enc"
+     ],
+     "phys": 33146420
+    },
+    {
+     "algo": "aes128",
+     "key": "88424ec0efaab9f3ea483f96c7f9c2fe",
+     "vars": [
+      "enc"
+     ],
+     "phys": 3820660
+    }
+   ],
+   "ref_chacha": [],
+   "aeskeyfind": [
+    {
+     "algo": "aes128",
+     "key": "0a29b1bf907d42a20a1f49db7a0b3c82",
+     "phys": 935103172
+    },
+    {
+     "algo": "aes128",
+     "key": "5a8ab2ef2174e938d25aef7b597fbe89",
+     "phys": 1056950528
+    },
+    {
+     "algo": "aes128",
+     "key": "689d2389941d23b1d58fbafceda5d830",
+     "phys": 33146420
+    },
+    {
+     "algo": "aes128",
+     "key": "88424ec0efaab9f3ea483f96c7f9c2fe",
+     "phys": 3820660
+    }
+   ],
+   "conditions": {
+    "none": {
+     "n_cand": 5060,
+     "cand_per_mb": 4.976,
+     "seconds": 268.2,
+     "aes_found": 4,
+     "aes_exact_schedule": 4,
+     "aes_unverified": [],
+     "aes_wrong": null,
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes128",
+       "key": "0a29b1bf907d42a20a1f49db7a0b3c82",
+       "vars": [
+        "enc"
+       ],
+       "phys": 935103172,
+       "dist": 0.0
+      },
+      {
+       "algo": "aes128",
+       "key": "5a8ab2ef2174e938d25aef7b597fbe89",
+       "vars": [
+        "enc"
+       ],
+       "phys": 1056950528,
+       "dist": 0.0
+      },
+      {
+       "algo": "aes128",
+       "key": "689d2389941d23b1d58fbafceda5d830",
+       "vars": [
+        "enc"
+       ],
+       "phys": 33146420,
+       "dist": 0.0
+      },
+      {
+       "algo": "aes128",
+       "key": "88424ec0efaab9f3ea483f96c7f9c2fe",
+       "vars": [
+        "enc"
+       ],
+       "phys": 3820660,
+       "dist": 0.0
+      }
+     ],
+     "chacha_raw": 0,
+     "chacha_text_filtered": 0,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": null,
+     "chacha_filtered_examples": [],
+     "chacha_kept_list": [],
+     "akf_found": 4,
+     "akf_and_cs": 4,
+     "akf_only": 0,
+     "cs_only": 0
+    },
+    "sym:0.01": {
+     "n_cand": 7430,
+     "cand_per_mb": 7.307,
+     "seconds": 316.9,
+     "aes_found": 4,
+     "aes_exact_schedule": 4,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes128",
+       "key": "0a29b1bf907d42a20a1f49db7a0b3c82",
+       "vars": [
+        "enc"
+       ],
+       "phys": 935103172,
+       "dist": 0.0092
+      },
+      {
+       "algo": "aes128",
+       "key": "5a8ab2ef2174e938d25aef7b597fbe89",
+       "vars": [
+        "enc"
+       ],
+       "phys": 1056950528,
+       "dist": 0.0114
+      },
+      {
+       "algo": "aes128",
+       "key": "689d2389941d23b1d58fbafceda5d830",
+       "vars": [
+        "enc"
+       ],
+       "phys": 33146420,
+       "dist": 0.0114
+      },
+      {
+       "algo": "aes128",
+       "key": "88424ec0efaab9f3ea483f96c7f9c2fe",
+       "vars": [
+        "enc"
+       ],
+       "phys": 3820660,
+       "dist": 0.0185
+      }
+     ],
+     "chacha_raw": 1,
+     "chacha_text_filtered": 1,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [
+      {
+       "key": "65757472617c2c2050726f636d7b736f72417263686974656374757265203d20",
+       "ascii": "eutra|, Procm{sorArchitecture = ",
+       "phys": 1030893456
+      }
+     ],
+     "chacha_kept_list": []
+    },
+    "sym:0.03": {
+     "n_cand": 10706,
+     "cand_per_mb": 10.528,
+     "seconds": 340.1,
+     "aes_found": 4,
+     "aes_exact_schedule": 4,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes128",
+       "key": "0a29b1bf907d42a20a1f49db7a0b3c82",
+       "vars": [
+        "enc"
+       ],
+       "phys": 935103172,
+       "dist": 0.0327
+      },
+      {
+       "algo": "aes128",
+       "key": "5a8ab2ef2174e938d25aef7b597fbe89",
+       "vars": [
+        "enc"
+       ],
+       "phys": 1056950528,
+       "dist": 0.0227
+      },
+      {
+       "algo": "aes128",
+       "key": "689d2389941d23b1d58fbafceda5d830",
+       "vars": [
+        "enc"
+       ],
+       "phys": 33146420,
+       "dist": 0.0305
+      },
+      {
+       "algo": "aes128",
+       "key": "88424ec0efaab9f3ea483f96c7f9c2fe",
+       "vars": [
+        "enc"
+       ],
+       "phys": 3820660,
+       "dist": 0.032
+      }
+     ],
+     "chacha_raw": 2,
+     "chacha_text_filtered": 2,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [
+      {
+       "key": "65736f757263257120e46f6e2774206d417463682c20756e63636ce522746f20",
+       "ascii": "esourc%q \\xe4on't mAtch, unccl\\xe5\"to ",
+       "phys": 528323604
+      },
+      {
+       "key": "7b207374326963746c590a7335626a65677420746f0c2076686d20566572695b",
+       "ascii": "{ st2ictlY\\ns5bjegt to\\x0c vhm Veri[",
+       "phys": 935388352
+      }
+     ],
+     "chacha_kept_list": []
+    }
+   }
+  },
+  {
+   "image": "xp-laptop-2005-06-25.img",
+   "file_bytes": 536715264,
+   "nonzero_bytes": 537231360,
+   "seconds": 1095.9,
+   "ref_aes": [
+    {
+     "algo": "aes256",
+     "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+     "vars": [
+      "enc"
+     ],
+     "phys": 374776748
+    }
+   ],
+   "ref_chacha": [],
+   "aeskeyfind": [
+    {
+     "algo": "aes256",
+     "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+     "phys": 374776748
+    }
+   ],
+   "conditions": {
+    "none": {
+     "n_cand": 12205,
+     "cand_per_mb": 23.822,
+     "seconds": 276.8,
+     "aes_found": 1,
+     "aes_exact_schedule": 1,
+     "aes_unverified": [],
+     "aes_wrong": null,
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 374776748,
+       "dist": 0.0
+      }
+     ],
+     "chacha_raw": 1,
+     "chacha_text_filtered": 0,
+     "chacha_kept": 1,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 1,
+     "chacha_wrong": null,
+     "chacha_filtered_examples": [],
+     "chacha_kept_list": [
+      {
+       "key": "626f757420636f757273653a000040082f010000000000fffe687474703a2f2f",
+       "phys": 532902036,
+       "exact": false
+      }
+     ],
+     "akf_found": 1,
+     "akf_and_cs": 1,
+     "akf_only": 0,
+     "cs_only": 0
+    },
+    "sym:0.01": {
+     "n_cand": 17212,
+     "cand_per_mb": 33.595,
+     "seconds": 302.4,
+     "aes_found": 1,
+     "aes_exact_schedule": 1,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 374776748,
+       "dist": 0.0104
+      }
+     ],
+     "chacha_raw": 4,
+     "chacha_text_filtered": 3,
+     "chacha_kept": 1,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 1,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [
+      {
+       "key": "6f20626c6f672e2054657a6863707320796f7520706c616e22746f202671756f",
+       "ascii": "o blog. Tezhcps you plan\"to &quo",
+       "phys": 286266120
+      },
+      {
+       "key": "7269657320696e207365417263680d0a323034352d30362d32350931323a3439",
+       "ascii": "ries in seArch\\r\\n2045-06-25\\t12:49",
+       "phys": 448552416
+      },
+      {
+       "key": "73206372656174696e672061207375626b657920746f2061a06b657920746167",
+       "ascii": "s creating a subkey to a\\xa0key tag",
+       "phys": 82691560
+      }
+     ],
+     "chacha_kept_list": [
+      {
+       "key": "626f757420636f757273653a000040080f010000000000fdfe687474703a2f2f",
+       "phys": 532902036,
+       "exact": false
+      }
+     ]
+    },
+    "sym:0.03": {
+     "n_cand": 12739,
+     "cand_per_mb": 24.864,
+     "seconds": 281.7,
+     "aes_found": 1,
+     "aes_exact_schedule": 1,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 374776748,
+       "dist": 0.0292
+      }
+     ],
+     "chacha_raw": 5,
+     "chacha_text_filtered": 4,
+     "chacha_kept": 1,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 1,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [
+      {
+       "key": "6579732077696c6c206e7f742073656072726f7465617465662e0d0a70775f62",
+       "ascii": "eys will n\\x7ft se`rroteatef.\\r\\npw_b",
+       "phys": 533898724
+      },
+      {
+       "key": "6d20626e6f672e205065726861707720796f7520706c616e207467202671354f",
+       "ascii": "m bnog. Perhapw you plan tg &q5O",
+       "phys": 440320776
+      },
+      {
+       "key": "732023726561746d6e672061207b756a6b657920346f2061206b657d20746167",
+       "ascii": "s #reatmng a {ujkey 4o a ke} tag",
+       "phys": 6350312
+      },
+      {
+       "key": "73206b726561746b6e672061203375624b657120746f2063006b657920746167",
+       "ascii": "s kreatkng a 3ubKeq to c\\x00key tag",
+       "phys": 82691560
+      }
+     ],
+     "chacha_kept_list": [
+      {
+       "key": "624f7574a02367757273253ac02054082f890000310002fffe697474703a2f0f",
+       "phys": 532902036,
+       "exact": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "image": "xp-laptop-2005-07-04-1430.img",
+   "file_bytes": 536715264,
+   "nonzero_bytes": 537231360,
+   "seconds": 1118.9,
+   "ref_aes": [
+    {
+     "algo": "aes256",
+     "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+     "vars": [
+      "enc"
+     ],
+     "phys": 323912620
+    }
+   ],
+   "ref_chacha": [],
+   "aeskeyfind": [
+    {
+     "algo": "aes256",
+     "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+     "phys": 323912620
+    }
+   ],
+   "conditions": {
+    "none": {
+     "n_cand": 14463,
+     "cand_per_mb": 28.229,
+     "seconds": 296.1,
+     "aes_found": 1,
+     "aes_exact_schedule": 1,
+     "aes_unverified": [],
+     "aes_wrong": null,
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 323912620,
+       "dist": 0.0
+      }
+     ],
+     "chacha_raw": 1,
+     "chacha_text_filtered": 1,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": null,
+     "chacha_filtered_examples": [
+      {
+       "key": "7269657320696e207365617263680d0a323030352d30342d32360932303a3039",
+       "ascii": "ries in search\\r\\n2005-04-26\\t20:09",
+       "phys": 523993012
+      }
+     ],
+     "chacha_kept_list": [],
+     "akf_found": 1,
+     "akf_and_cs": 1,
+     "akf_only": 0,
+     "cs_only": 0
+    },
+    "sym:0.01": {
+     "n_cand": 20411,
+     "cand_per_mb": 39.838,
+     "seconds": 316.1,
+     "aes_found": 1,
+     "aes_exact_schedule": 1,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 323912620,
+       "dist": 0.012
+      }
+     ],
+     "chacha_raw": 12,
+     "chacha_text_filtered": 12,
+     "chacha_kept": 0,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": 0,
+     "chacha_filtered_examples": [
+      {
+       "key": "6269657320696e207365617263680d0a323030352d30312d32340932313a1435",
+       "ascii": "bies in search\\r\\n2005-01-24\\t21:\\x145",
+       "phys": 72242716
+      },
+      {
+       "key": "662067617320616e6420647573742e3c2f64657363d2695074696f6e3e0a2020",
+       "ascii": "f gas and dust.</desc\\xd2iPtion>\\n  ",
+       "phys": 21276072
+      },
+      {
+       "key": "662067617320616e6c20647573742e3caf6465726372797076696f6e3e0a2020",
+       "ascii": "f gas anl dust.<\\xafdercrypvion>\\n  ",
+       "phys": 459958756
+      },
+      {
+       "key": "7269657308696e207365617263680d0a323030352db0342d32360932303a3039",
+       "ascii": "ries\\x08in search\\r\\n2005-\\xb04-26\\t20:09",
+       "phys": 67739572
+      },
+      {
+       "key": "7269657320696e207365617263600d0a323030352d30342d32360932301a3039",
+       "ascii": "ries in searc`\\r\\n2005-04-26\\t20\\x1a09",
+       "phys": 250945460
+      },
+      {
+       "key": "7269657320696e207365617263680d00323030352d30362d30350131373a3035",
+       "ascii": "ries in search\\r\\x002005-06-05\\x0117:05",
+       "phys": 379527492
+      },
+      {
+       "key": "7269657320696e207365617263680d0a323030352d30372d30340931343a3231",
+       "ascii": "ries in search\\r\\n2005-07-04\\t14:21",
+       "phys": 287382972
+      },
+      {
+       "key": "732063726541f4e96e670061207371626b657920746f2061206b657920746167",
+       "ascii": "s creA\\xf4\\xe9ng\\x00a sqbkey to a key tag",
+       "phys": 311412200
+      },
+      {
+       "key": "73206372656174696e672061307375626b657120746f2061206b657930746167",
+       "ascii": "s creating a0subkeq to a key0tag",
+       "phys": 518321640
+      },
+      {
+       "key": "73206372656174696e6720e1207375626b6579207c6f2061206b657920746167",
+       "ascii": "s creating \\xe1 subkey |o a key tag",
+       "phys": 84510184
+      }
+     ],
+     "chacha_kept_list": []
+    },
+    "sym:0.03": {
+     "n_cand": 13527,
+     "cand_per_mb": 26.402,
+     "seconds": 262.6,
+     "aes_found": 1,
+     "aes_exact_schedule": 1,
+     "aes_unverified": [],
+     "aes_wrong": [],
+     "aes_ref_missed": 0,
+     "aes": [
+      {
+       "algo": "aes256",
+       "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+       "vars": [
+        "enc"
+       ],
+       "phys": 323912620,
+       "dist": 0.0297
+      }
+     ],
+     "chacha_raw": 13,
+     "chacha_text_filtered": 12,
+     "chacha_kept": 1,
+     "chacha_kept_exact": 0,
+     "chacha_kept_near_true": 0,
+     "chacha_wrong": 1,
+     "chacha_filtered_examples": [
+      {
+       "key": "2e20756e766d726f6e65656e74206fe62031302057696e646f7f7320736d7076",
+       "ascii": ". unvmroneent o\\xe6 10 Windo\\x7fs smpv",
+       "phys": 20479740
+      },
+      {
+       "key": "72686573206f6e207365617263680f0a323030250d30372d32340932313a3435",
+       "ascii": "rhes on search\\x0f\\n200%\\r07-24\\t21:45",
+       "phys": 365479452
+      },
+      {
+       "key": "7269657320696e647265617263600d0a023031352d30372f30740931343a3231",
+       "ascii": "ries indrearc`\\r\\n\\x02015-07/0t\\t14:21",
+       "phys": 304934332
+      },
+      {
+       "key": "7269657320696ea07365613263680d0a32303035ad30342c32361932302a3039",
+       "ascii": "ries in\\xa0sea2ch\\r\\n2005\\xad04,26\\x1920*09",
+       "phys": 523993012
+      },
+      {
+       "key": "7269657320696ea07365617263680d0a32b0307d0d30343d7236093230383039",
+       "ascii": "ries in\\xa0search\\r\\n2\\xb00}\\r04=r6\\t20809",
+       "phys": 67739572
+      },
+      {
+       "key": "726965732268ee207365617262680d1a323010352d30362d32350931322b3439",
+       "ascii": "ries\"h\\xee searbh\\r\\x1a20\\x105-06-25\\t12+49",
+       "phys": 453885408
+      },
+      {
+       "key": "7269657b20696e207365616263680d0a333030352d30362d30350931373a3035",
+       "ascii": "rie{ in seabch\\r\\n3005-06-05\\t17:05",
+       "phys": 79188292
+      },
+      {
+       "key": "726d657320796e207365617363680d08323030352d31332d323c0932313a3425",
+       "ascii": "rmes yn seasch\\r\\x082005-13-2<\\t21:4%",
+       "phys": 276305436
+      },
+      {
+       "key": "732023726561746d6e672061207b756a6b657920346f2061206b657d20746167",
+       "ascii": "s #reatmng a {ujkey 4o a ke} tag",
+       "phys": 6350312
+      },
+      {
+       "key": "73206372656334697e672061207375626b657920746b20612063655922744166",
+       "ascii": "s crec4i~g a subkey tk a ceY\"tAf",
+       "phys": 518321640
+      }
+     ],
+     "chacha_kept_list": [
+      {
+       "key": "61526453787374656d732953674c7574696f6e732e200000cdab0000d6050000",
+       "phys": 21119248,
+       "exact": false
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
