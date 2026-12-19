@@ -57,6 +57,20 @@ dağıtıma göre tablo ve "anahtarsız dökümler" listesi eklenir (ajan dökü
 `exit_before`, ekilen anahtarlar silinir; bu dökümler kurtarma paydasına girmez ama yanlış pozitif sayımına
 girer). Önceki rapor `test_raporu_onceki.md` olarak saklanır.
 
+## Sunum arayüzü (tarayıcıda canlı tanıtım)
+Ek paket gerekmez; yalnızca bu bilgisayardan erişilir (127.0.0.1). Tarayıcı kendiliğinden açılır.
+```powershell
+& $py scripts\arayuz.py --model E:\cs-data\model\stage1.joblib --data E:\cs-data
+```
+- **Demo dökümü**: 16-128 MB sahte RAM üretilir, içine bilinen AES-128/256 ve ChaCha20 yapıları ekilir; sonuç
+  bilinen anahtarlarla karşılaştırılır. Sunumda en hızlı ve güvenli seçenek (32 MB, birkaç saniye).
+- **Dosyadan**: `dumps\` altındaki bir döküm seçilir ya da yol yazılır; `labels\<ad>.json` varsa bilinen
+  anahtarlarla karşılaştırılır. Gerçek bir test dökümü (GB boyutunda) dakikalar sürebilir.
+- Çürüme modeli (M1/M2/M3) ve tohumu seçilir. Ekranda: taranan bellek → pencere → Aşama 1 adayı →
+  doğrulanmış anahtar, bellek haritası, bulunan anahtarlar tablosu ve seçili bulguda çürümüş bellekte
+  düzeltilen baytlar.
+- Aynı anda tek tarama çalışır. Kapatmak için PowerShell penceresinde Ctrl+C.
+
 ## 4. Tek kopyadan ChaCha20 kurtarma ölçümü (tezin katkısı)
 Çoklu kopya birleştirme literatürde var (Halderman 2008'de Loop-AES'in iki kopyası; Paterson ve ark.
 2012'de tekrarlama kodu). Asıl boşluk, TEK kopyadan bozulmuş ChaCha20 anahtarını kurtarmak. Bu,
