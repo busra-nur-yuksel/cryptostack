@@ -369,12 +369,12 @@ td{padding:7px 8px;border-bottom:1px solid #1e2638;vertical-align:top}tr.f{curso
     <div class="st"><div class="n" id="cMB">–</div><div class="l">MB taranan bellek</div><div class="s" id="cSpd"></div></div>
     <div class="st"><div class="n" id="cWin">–</div><div class="l">256 B pencere</div><div class="s">128 B adımla</div></div>
     <div class="st"><div class="n" id="cCand">–</div><div class="l">Aşama 1 adayı (ML)</div><div class="s" id="cCandP"></div></div>
-    <div class="st k"><div class="n" id="cKey">–</div><div class="l">doğrulanmış anahtar</div><div class="s" id="cKeyS"></div></div>
+    <div class="st k"><div class="n" id="cKey">–</div><div class="l">farklı anahtar kurtarıldı</div><div class="s" id="cKeyS"></div></div>
    </div>
   </div>
   <div class="card" style="margin-top:14px"><h2>Bellek haritası</h2><canvas id="map" width="1200" height="70"></canvas>
-   <div class="legend"><span><i style="background:#4f9dff"></i>Aşama 1 adayları (yoğunluk)</span><span><i style="background:#3ecf8e"></i>Doğrulanan anahtar yapısı</span><span id="mapR"></span></div></div>
-  <div class="card" style="margin-top:14px"><h2>Bulunan anahtar yapıları</h2><div id="tbl"></div></div>
+   <div class="legend"><span><i style="background:#4f9dff"></i>Aşama 1 adayları (yoğunluk)</span><span><i style="background:#3ecf8e"></i><span id="mapK">Doğrulanan anahtar yapısı</span></span><span id="mapR"></span></div></div>
+  <div class="card" style="margin-top:14px"><h2>Bulunan anahtar yapıları</h2><div class="hint" id="tblH" style="margin:-6px 0 8px"></div><div id="tbl"></div></div>
   <div class="cols" style="margin-top:14px">
    <div class="card"><h2>Seçili bulgu: düzeltilen bitler</h2><div id="bits" class="mut">Tablodan bir satır seçin.</div></div>
    <div class="card"><h2>Bilinen anahtarlarla karşılaştırma</h2><div id="known"></div></div>
@@ -412,19 +412,22 @@ function show(r){$("empty").style.display="none";$("res").style.display="block";
  $("cMB").textContent=fmt(r.nonzero_mb);$("cSpd").textContent=`${fmt(r.seconds)} sn · ${fmt(r.mb_s)} MB/sn`;
  $("cWin").textContent=fmt(r.windows);$("cCand").textContent=fmt(r.candidates);
  $("cCandP").textContent=r.windows?`pencerelerin %${(100*r.candidates/r.windows).toLocaleString("tr-TR",{maximumFractionDigits:3})}'i · eşik ${r.threshold.toFixed(3)}`:"";
- $("cKey").textContent=fmt(r.unique_keys);$("cKeyS").textContent=`${r.findings.length} yapı · ${esc(r.condition_label)}`;
+ $("cKey").textContent=fmt(r.unique_keys);$("cKeyS").textContent=r.findings.length>r.unique_keys?`bellekte ${r.findings.length} yapıda bulundu · ${esc(r.condition_label)}`:`${esc(r.condition_label)}`;
  drawMap(r);table(r);known(r);$("bits").innerHTML='<span class="mut">Tablodan bir satır seçin.</span>';
  if(r.findings.length){const a=r.findings.findIndex(f=>f.algo.startsWith("aes"));pick(a<0?0:a);}}
 function drawMap(r){const c=$("map"),g=c.getContext("2d"),W=c.width,H=c.height;g.clearRect(0,0,W,H);
  const m=Math.max(1,...r.map_cand),bw=W/r.map_cand.length;
  r.map_cand.forEach((v,i)=>{if(!v)return;const h=8+(H-16)*Math.sqrt(v/m);g.fillStyle="rgba(79,157,255,.55)";g.fillRect(i*bw,H-h,Math.max(1,bw-0.5),h);});
  r.findings.forEach(f=>{const x=f.phys_addr/r.phys_hi*W;g.fillStyle="#3ecf8e";g.fillRect(x-1.5,0,3,H);});
- $("mapR").textContent=`0 – ${(r.phys_hi/1048576).toFixed(0)} MB fiziksel adres`;}
+ $("mapR").textContent=`0 – ${(r.phys_hi/1048576).toFixed(0)} MB fiziksel adres`;
+ $("mapK").textContent=`Doğrulanan anahtar yapısı (${r.findings.length} yapı = ${r.unique_keys} farklı anahtar)`;}
 function vname(v){return {enc:"şifreleme çizelgesi",enc_bswap:"şifreleme çizelgesi (ters bayt sırası)",dec:"çözme çizelgesi",dec_bswap:"çözme çizelgesi (ters bayt sırası)",state:"ChaCha20 durum matrisi"}[v]||v;}
 function table(r){if(!r.findings.length){$("tbl").innerHTML='<div class="empty">Doğrulanan anahtar yok.</div>';return;}
- let h='<table><tr><th>#</th><th>Algoritma</th><th>Kurtarılan anahtar</th><th>Fiziksel adres</th><th>Yapı</th><th>Bit uzaklığı</th>'+(r.known?"<th>Bilinen?</th>":"")+"</tr>";
+ const kid={};r.findings.forEach(f=>{const k=f.algo+(f.extra.voted_key||f.key);if(!(k in kid))kid[k]=Object.keys(kid).length+1;});
+ $("tblH").textContent=r.findings.length>r.unique_keys?`Aynı anahtar bellekte birden çok yapı olarak bulunabilir (şifreleme ve çözme çizelgesi, ayrı kopyalar). "Anahtar" sütunu aynı anahtara ait satırları gösterir: ${r.findings.length} yapı, ${r.unique_keys} farklı anahtar.`:"";
+ let h='<table><tr><th>#</th><th>Anahtar</th><th>Algoritma</th><th>Kurtarılan anahtar</th><th>Fiziksel adres</th><th>Yapı</th><th>Bit uzaklığı</th>'+(r.known?"<th>Bilinen?</th>":"")+"</tr>";
  r.findings.forEach((f,i)=>{const k=f.extra.voted_key||f.key;
-  h+=`<tr class="f" data-i="${i}"><td>${i+1}</td><td><span class="tag ${esc(f.algo)}">${esc(f.algo.toUpperCase().replace("AES","AES-"))}</span></td><td class="mono">${esc(k)}</td><td class="mono">0x${f.phys_addr.toString(16)}</td><td>${esc(vname(f.variant))}${f.extra.copies>1?` · ${f.extra.copies} kopya oylandı`:""}</td><td>%${(100*f.dist_frac).toLocaleString("tr-TR",{maximumFractionDigits:2})}</td>`+
+  h+=`<tr class="f" data-i="${i}"><td>${i+1}</td><td><span class="tag" style="background:#1f3b2f;color:#9ff0c8">A${kid[f.algo+k]}</span></td><td><span class="tag ${esc(f.algo)}">${esc(f.algo.toUpperCase().replace("AES","AES-"))}</span></td><td class="mono">${esc(k)}</td><td class="mono">0x${f.phys_addr.toString(16)}</td><td>${esc(vname(f.variant))}${f.extra.copies>1?` · ${f.extra.copies} kopya oylandı`:""}</td><td>%${(100*f.dist_frac).toLocaleString("tr-TR",{maximumFractionDigits:2})}</td>`+
    (r.known?`<td>${f.match?'<span class="ok">✓ eşleşti</span>':f.near_bits!=null?`<span style="color:var(--warn)">≈ ${f.near_bits} bit hatalı</span>`:'<span class="mut">listede yok</span>'}</td>`:"")+"</tr>";});
  $("tbl").innerHTML=h+"</table>";
  document.querySelectorAll("tr.f").forEach(tr=>tr.addEventListener("click",()=>pick(+tr.dataset.i)));}
