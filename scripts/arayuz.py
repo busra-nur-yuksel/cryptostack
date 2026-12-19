@@ -46,7 +46,6 @@ CONDITIONS = [
     ("striped:0.05", "M3 şeritli, %5 bit"),
 ]
 DUMP_EXT = (".elf", ".elf.zst", ".elf.gz", ".raw", ".bin", ".mem", ".lime")
-BITVIEW_MAX = 4 << 30           # bit görünümü için ikinci geçiş en çok bu kadar sıfır olmayan bellekte
 MAP_BINS = 400
 
 ARGS = None
@@ -147,20 +146,6 @@ def expected_layout(f: dict) -> np.ndarray | None:
     return None
 
 
-def collect_observed(path: Path, cond: str, seed: int, fs: list[dict]) -> None:
-    """Çürütülmüş bellekte bulgu bölgelerinin baytları (taramayla bit bit aynı çürüme; ikinci geçiş)."""
-    want = sorted(range(len(fs)), key=lambda i: fs[i]["phys_addr"])
-    for phys0, _final, bufs, _n in sc.decayed_chunks(path, [cond], seed):
-        buf, _ = bufs[cond]
-        for i in want:
-            f = fs[i]
-            a = f["phys_addr"] - phys0
-            if "observed" not in f and 0 <= a and a + f["length"] <= buf.size:
-                f["observed"] = buf[a:a + f["length"]].tobytes().hex()
-        if all("observed" in f for f in fs):
-            return
-
-
 NEAR_MAX = 32
 
 
@@ -176,6 +161,39 @@ def histogram(addrs: np.ndarray, hi: int) -> list[int]:
         return [0] * MAP_BINS
     b = np.minimum((addrs.astype(np.float64) / hi * MAP_BINS).astype(np.int64), MAP_BINS - 1)
     return np.bincount(b, minlength=MAP_BINS).tolist()
+
+
+# ---------------------------------------------------------------- tarama kancaları
+# Tarama koduna dokunmadan: (1) Aşama 2 bulgularının çürümüş bellekteki baytları tarama sırasında alınır
+# (ayrı bir okuma geçişi gerekmez); (2) ChaCha20 kopya geçişi (dökümün ikinci kez okunması) ilerleme verir.
+_orig_verify_region = sc.verify_region
+_orig_decayed_chunks = sc.decayed_chunks
+
+
+def _verify_region_obs(buf, base_phys, windows, *a, **k):
+    fs = _orig_verify_region(buf, base_phys, windows, *a, **k)
+    for f in fs:
+        o = f.phys_addr - base_phys
+        if 0 <= o and o + f.length <= buf.size:
+            f.extra["_observed"] = buf[o:o + f.length].tobytes().hex()
+    return fs
+
+
+def _decayed_chunks_prog(*a, **k):
+    J = JOB
+    J["pass"] = J.get("pass", 0) + 1
+    if J["pass"] >= 2:
+        J.update(done_bytes=0, phase="2/2 · ChaCha20 anahtar kopyaları aranıyor (döküm ikinci kez okunuyor)")
+    n = 0
+    for item in _orig_decayed_chunks(*a, **k):
+        yield item
+        if J["pass"] >= 2:
+            n += item[3]
+            J["done_bytes"] = n
+
+
+sc.verify_region = _verify_region_obs
+sc.decayed_chunks = _decayed_chunks_prog
 
 
 # ---------------------------------------------------------------- tarama işi
@@ -198,7 +216,7 @@ def run_job(req: dict) -> None:
             known = known_keys_for(path)
         hi, total = ram_extent(path)
         J.update(dump=str(path), dump_name=path.name, total_bytes=total, phys_hi=hi, done_bytes=0,
-                 phase="Taranıyor: Aşama 1 (HistGradientBoosting) + Aşama 2 (FIPS-197 / ChaCha20 doğrulama)")
+                 phase="1/2 · Aşama 1 (HistGradientBoosting) + Aşama 2 (FIPS-197 / ChaCha20 doğrulama)", **{"pass": 0})
         t0 = time.time()
 
         def prog(n):
@@ -210,18 +228,11 @@ def run_job(req: dict) -> None:
         fs = sc.findings_json(r["findings"])
         for g in r.get("chacha_groups", []):
             g.pop("post", None)
-        if r["nonzero_bytes"] <= BITVIEW_MAX and fs and cond != "none":
-            J.update(phase="Düzeltilen bitler hazırlanıyor (çürümüş bellek yeniden okunuyor)")
-            collect_observed(path, cond, seed, fs)
-        elif fs:
-            for f in fs:
-                if cond == "none":
-                    f["observed"] = None          # çürüme yok: gözlenen = beklenen
+        for f in fs:
+            f["observed"] = f["extra"].pop("_observed", None)
         for f in fs:
             exp = expected_layout(f)
             f["expected"] = exp.tobytes().hex() if exp is not None else None
-            if f.get("observed") is None and cond == "none" and exp is not None:
-                f["observed"] = f["expected"]
         # bilinen anahtarlarla eşleştir
         found = {(f["algo"], f["key"]) for f in fs} | {(f["algo"], f["extra"]["voted_key"]) for f in fs if "voted_key" in f["extra"]}
         found |= {("chacha20", g["key"]) for g in r.get("chacha_groups", [])}
@@ -403,7 +414,7 @@ $("go").addEventListener("click",()=>{
  fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{if(j.error){$("phase").textContent=j.error;$("go").disabled=false;}else poll();});});
 function poll(){clearTimeout(timer);fetch("/api/status").then(r=>r.json()).then(s=>{
  if(s.state==="running"){$("go").disabled=true;let t=s.phase;
-  if(s.total_bytes){const f=Math.min(1,s.done_bytes/s.total_bytes);$("pb").style.width=(3+97*f).toFixed(1)+"%";t+=` — ${fmt((s.done_bytes/1048576).toFixed(0))} MB`;}
+  if(s.total_bytes){const f=Math.min(1,s.done_bytes/s.total_bytes);$("pb").style.width=(3+97*f).toFixed(1)+"%";t+=` — ${fmt((s.done_bytes/1048576).toFixed(0))} / ${fmt((s.total_bytes/1048576).toFixed(0))} MB · ${fmt(Math.round((Date.now()/1000-s.started)))} sn`;}
   $("phase").textContent=t;timer=setTimeout(poll,400);}
  else{$("go").disabled=false;
   if(s.state==="done"){$("pb").style.width="100%";$("phase").textContent=`Bitti: ${s.dump_name}`;if(!R||R!==s.result){R=s.result;show(R);}}
@@ -432,7 +443,7 @@ function table(r){if(!r.findings.length){$("tbl").innerHTML='<div class="empty">
  $("tbl").innerHTML=h+"</table>";
  document.querySelectorAll("tr.f").forEach(tr=>tr.addEventListener("click",()=>pick(+tr.dataset.i)));}
 function pick(i){const f=R.findings[i];document.querySelectorAll("tr.f").forEach(tr=>tr.classList.toggle("sel",+tr.dataset.i===i));
- if(!f.observed||!f.expected){$("bits").innerHTML='<span class="mut">Bu bulgu için bayt görünümü yok (çok büyük döküm).</span>';return;}
+ if(!f.observed||!f.expected){$("bits").innerHTML='<span class="mut">Bu bulgu için bayt görünümü yok.</span>';return;}
  const o=f.observed.match(/../g),e=f.expected.match(/../g);let nb=0,cells="";
  o.forEach((b,j)=>{const x=parseInt(b,16)^parseInt(e[j],16);let c=0,y=x;while(y){c+=y&1;y>>=1;}nb+=c;
   cells+=`<span class="${x?"fx":""}" title="bellekte ${b} → doğru ${e[j]}${x?" ("+c+" bit)":""}">${x?e[j]:b}</span>`;});
