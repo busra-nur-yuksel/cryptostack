@@ -73,9 +73,16 @@ def known_keys_for(dump: Path) -> list[dict] | None:
         f = root / sub / f"{stem(dump)}.json"
         if f.is_file():
             try:
-                ks = json.loads(f.read_text(encoding="utf-8")).get("keys")
+                d = json.loads(f.read_text(encoding="utf-8"))
+                ks = d.get("keys")
                 if ks:
-                    return [{"algo": k["algo"], "key": k["key"], "id": k.get("id", "")} for k in ks]
+                    out = [{"algo": k["algo"], "key": k["key"], "id": k.get("id", "")} for k in ks]
+                    if "hits" in d:          # etiket dosyası: anahtarın bellekte tespit edilebilir yapıları
+                        from cryptostack.stage1 import dataset as ds
+                        for k in out:
+                            k["hits"] = [(h["phys_addr"], h["length"]) for h in d["hits"]
+                                         if h["key_id"] == k["id"] and h["variant"] in ds.DETECTABLE]
+                    return out
             except Exception:
                 pass
     return None
@@ -185,13 +192,40 @@ def _decayed_chunks_prog(*a, **k):
     if J["pass"] >= 2:
         J.update(done_bytes=0, phase="2/2 · ChaCha20 anahtar kopyaları aranıyor (döküm ikinci kez okunuyor)")
     n = 0
+    limit = J.get("limit_bytes") or 0
     for item in _orig_decayed_chunks(*a, **k):
+        if J["pass"] >= 2 and limit and item[0] >= J.get("phys_reached", 0):
+            return
         yield item
-        if J["pass"] >= 2:
-            n += item[3]
+        n += item[3]
+        if J["pass"] == 1:
+            J["phys_reached"] = item[0] + item[3]
+            if limit and n >= limit:          # hızlı gösterim: yalnızca dökümün başı
+                return
+        else:
             J["done_bytes"] = n
 
 
+_orig_iter_page_runs = sc.iter_page_runs
+AROUND = 128 << 10           # hızlı gösterim: her bilinen yapının iki yanında taranan bellek
+AROUND_CHUNK = 256 << 10
+
+
+def _iter_page_runs_regions(path, chunk=sc.CHUNK):
+    """Hızlı gösterim kipinde yalnızca JOB['regions'] ile kesişen parçalar verilir. Çürüme fiziksel adresle
+    tohumlandığından bu bölgelerdeki bellek, tam taramadakiyle bit bit aynı çürür."""
+    regs = JOB.get("regions")
+    if not regs:
+        yield from _orig_iter_page_runs(path, chunk)
+        return
+    for phys0, buf, final in _orig_iter_page_runs(path, AROUND_CHUNK):
+        lo, hi = phys0, phys0 + buf.size
+        JOB["done_bytes"] = hi
+        if any(a < hi and lo < b for a, b in regs):
+            yield phys0, buf, final
+
+
+sc.iter_page_runs = _iter_page_runs_regions
 sc.verify_region = _verify_region_obs
 sc.decayed_chunks = _decayed_chunks_prog
 
@@ -215,16 +249,39 @@ def run_job(req: dict) -> None:
                 raise FileNotFoundError(f"Dosya bulunamadı: {path}")
             known = known_keys_for(path)
         hi, total = ram_extent(path)
+        limit = max(0, int(req.get("limit_mb") or 0)) << 20
+        if limit and total and limit >= total:
+            limit = 0
+        J["limit_bytes"] = limit
+        if limit:
+            total = limit
+        regions = None
+        if req.get("around") and known and any(k.get("hits") for k in known):
+            hs = sorted((max(0, a - AROUND), a + n + AROUND) for k in known for a, n in k.get("hits", []))
+            regions = [list(hs[0])]
+            for a, b in hs[1:]:
+                if a <= regions[-1][1]:
+                    regions[-1][1] = max(regions[-1][1], b)
+                else:
+                    regions.append([a, b])
+            J["limit_bytes"] = limit = 0
+            total = hi                          # ilerleme: dökümde okunan fiziksel konum
+        elif req.get("around"):
+            raise ValueError("Bu döküm için bilinen anahtar konumları (labels\\<ad>.json) yok; 'İlk 64 MB' seçeneğini kullanın.")
+        J["regions"] = regions
         J.update(dump=str(path), dump_name=path.name, total_bytes=total, phys_hi=hi, done_bytes=0,
                  phase="1/2 · Aşama 1 (HistGradientBoosting) + Aşama 2 (FIPS-197 / ChaCha20 doğrulama)", **{"pass": 0})
         t0 = time.time()
 
         def prog(n):
-            J["done_bytes"] = n
+            if not regions:
+                J["done_bytes"] = n
             J["elapsed"] = time.time() - t0
 
         r = sc.scan_dump(path, s1, [cond], seed=seed, progress=prog)[cond]
         scan_s = time.time() - t0
+        if limit:
+            hi = J.get("phys_reached", hi)
         fs = sc.findings_json(r["findings"])
         for g in r.get("chacha_groups", []):
             g.pop("post", None)
@@ -236,6 +293,15 @@ def run_job(req: dict) -> None:
         # bilinen anahtarlarla eşleştir
         found = {(f["algo"], f["key"]) for f in fs} | {(f["algo"], f["extra"]["voted_key"]) for f in fs if "voted_key" in f["extra"]}
         found |= {("chacha20", g["key"]) for g in r.get("chacha_groups", [])}
+        known_out = 0
+        if known and all("hits" in k for k in known):
+            # yalnızca taranan bölgede tespit edilebilir yapısı olan anahtarlar paydaya girer
+            lim = hi if limit else float("inf")
+            keep = [k for k in known if any(a + n <= lim for a, n in k["hits"])]
+            known_out = sum(1 for k in known if k["hits"]) - len(keep)
+            known = keep
+            for k in known:
+                k.pop("hits", None)
         kset = {(k["algo"], k["key"]) for k in known} if known else set()
         for f in fs:
             f["match"] = ((f["algo"], f["key"]) in kset or (f["algo"], f["extra"].get("voted_key")) in kset) if known else None
@@ -260,7 +326,9 @@ def run_job(req: dict) -> None:
             "candidates": int(r["cand_phys"].size), "findings": fs, "unique_keys": len(uniq),
             "chacha_groups": r.get("chacha_groups", []), "known": known,
             "seconds": round(scan_s, 2), "mb_s": round(r["nonzero_bytes"] / 2**20 / max(scan_s, 1e-6), 1),
-            "threshold": s1.thr, "phys_hi": hi,
+            "threshold": s1.thr, "phys_hi": hi, "limited": bool(limit), "known_out": known_out,
+            "regions": regions, "region_mb": round(sum(b - a for a, b in regions) / 2**20, 1) if regions else None,
+            "total_mb": round(total / 2**20) if total else None,
             "map_cand": histogram(r["cand_phys"], hi),
         })
     except Exception as e:
@@ -361,7 +429,9 @@ td{padding:7px 8px;border-bottom:1px solid #1e2638;vertical-align:top}tr.f{curso
    <div><label>Demo tohumu</label><input id="dseed" type="number" value="7"></div></div>
    <div class="hint">Sahte RAM üretilir ve içine bilinen AES-128/256 ve ChaCha20 anahtar yapıları ekilir; sonuçlar bu anahtarlarla karşılaştırılır.</div></div>
   <div id="srcFile" style="display:none"><label id="dlLab">Veri klasöründeki dökümler</label><select id="dlist"></select>
-   <label>ya da dosya yolu (.elf, .elf.zst, .elf.gz, ham)</label><input id="path" placeholder="E:\cs-data\dumps\...elf.zst"></div>
+   <label>ya da dosya yolu (.elf, .elf.zst, .elf.gz, ham)</label><input id="path" placeholder="E:\cs-data\dumps\...elf.zst">
+   <label>Taranacak bölüm</label><select id="lim"><option value="around" selected>Hızlı gösterim: yalnızca bilinen anahtarların çevresi (saniyeler)</option><option value="64">İlk 64 MB (~15-20 sn)</option><option value="256">İlk 256 MB (hızlı gösterim, ~1-2 dk)</option><option value="512">İlk 512 MB</option><option value="0">Dökümün tamamı (1 GB ≈ 5 dk)</option></select>
+   <div class="hint">Tarama tek çekirdekte saniyede yaklaşık 3-5 MB bellek işler (yöntemin ölçülen hızı). Hızlı gösterim, labels\ dosyasındaki anahtar konumlarının ±128 KB çevresini tarar; dökümün yalnızca küçük bir parçasıdır ve gerçek bir incelemede anahtarın yeri önceden bilinmez.</div></div>
  </div>
  <div class="card" style="margin-top:14px">
   <h2>2 · Bit çürümesi (benzetim)</h2>
@@ -375,6 +445,7 @@ td{padding:7px 8px;border-bottom:1px solid #1e2638;vertical-align:top}tr.f{curso
 <section>
  <div class="card" id="empty"><div class="empty">Bir döküm ve çürüme koşulu seçip taramayı başlatın.</div></div>
  <div id="res">
+  <div class="card" id="partial" style="display:none;border-color:#f5b94a;color:#f5d28a;margin-bottom:14px"></div>
   <div class="card"><h2>İki aşamalı hat</h2>
    <div class="pipe">
     <div class="st"><div class="n" id="cMB">–</div><div class="l">MB taranan bellek</div><div class="s" id="cSpd"></div></div>
@@ -408,7 +479,7 @@ fetch("/api/config").then(r=>r.json()).then(c=>{
  poll();});
 $("dlist").addEventListener("change",()=>{if($("dlist").value)$("path").value=$("dlist").value;});
 $("go").addEventListener("click",()=>{
- const body={source:src,mb:$("mb").value,demo_seed:$("dseed").value,path:$("path").value,condition:$("cond").value,seed:$("seed").value,model:$("model").value};
+ const body={source:src,mb:$("mb").value,demo_seed:$("dseed").value,path:$("path").value,limit_mb:src==="file"&&$("lim").value!=="around"?$("lim").value:0,around:src==="file"&&$("lim").value==="around",condition:$("cond").value,seed:$("seed").value,model:$("model").value};
  if(src==="file"&&!body.path){$("phase").textContent="Bir döküm seçin ya da yol girin.";return;}
  $("go").disabled=true;$("pb").style.width="3%";
  fetch("/api/scan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{if(j.error){$("phase").textContent=j.error;$("go").disabled=false;}else poll();});});
@@ -420,17 +491,21 @@ function poll(){clearTimeout(timer);fetch("/api/status").then(r=>r.json()).then(
   if(s.state==="done"){$("pb").style.width="100%";$("phase").textContent=`Bitti: ${s.dump_name}`;if(!R||R!==s.result){R=s.result;show(R);}}
   else if(s.state==="error"){$("pb").style.width="0";$("phase").innerHTML='<span class="err">'+esc(s.error)+"</span>";}}});}
 function show(r){$("empty").style.display="none";$("res").style.display="block";
- $("cMB").textContent=fmt(r.nonzero_mb);$("cSpd").textContent=`${fmt(r.seconds)} sn · ${fmt(r.mb_s)} MB/sn`;
+ const pa=$("partial");pa.style.display=(r.regions||r.limited)?"":"none";
+ if(r.regions)pa.textContent=`Hızlı gösterim: dökümün tamamı değil, yalnızca bilinen anahtar yapılarının çevresindeki ${r.regions.length} bölge (toplam ${r.region_mb} MB) tarandı. Tam tarama 1 GB için yaklaşık 5 dakika sürer.`;
+ else if(r.limited)pa.textContent=`Kısmi tarama: dökümün yalnızca ilk ${r.total_mb} MB'ı tarandı.`;
+ $("cMB").textContent=fmt(r.nonzero_mb);$("cSpd").textContent=r.regions?`${fmt(r.seconds)} sn (dosyanın okunması dahil)`:`${fmt(r.seconds)} sn · ${fmt(r.mb_s)} MB/sn`;
  $("cWin").textContent=fmt(r.windows);$("cCand").textContent=fmt(r.candidates);
  $("cCandP").textContent=r.windows?`pencerelerin %${(100*r.candidates/r.windows).toLocaleString("tr-TR",{maximumFractionDigits:3})}'i · eşik ${r.threshold.toFixed(3)}`:"";
  $("cKey").textContent=fmt(r.unique_keys);$("cKeyS").textContent=r.findings.length>r.unique_keys?`bellekte ${r.findings.length} yapıda bulundu · ${esc(r.condition_label)}`:`${esc(r.condition_label)}`;
  drawMap(r);table(r);known(r);$("bits").innerHTML='<span class="mut">Tablodan bir satır seçin.</span>';
  if(r.findings.length){const a=r.findings.findIndex(f=>f.algo.startsWith("aes"));pick(a<0?0:a);}}
 function drawMap(r){const c=$("map"),g=c.getContext("2d"),W=c.width,H=c.height;g.clearRect(0,0,W,H);
+ if(r.regions){g.fillStyle="rgba(245,185,74,.18)";r.regions.forEach(([a,b])=>{const x=a/r.phys_hi*W;g.fillRect(x,0,Math.max(2,(b-a)/r.phys_hi*W),H);});}
  const m=Math.max(1,...r.map_cand),bw=W/r.map_cand.length;
  r.map_cand.forEach((v,i)=>{if(!v)return;const h=8+(H-16)*Math.sqrt(v/m);g.fillStyle="rgba(79,157,255,.55)";g.fillRect(i*bw,H-h,Math.max(1,bw-0.5),h);});
  r.findings.forEach(f=>{const x=f.phys_addr/r.phys_hi*W;g.fillStyle="#3ecf8e";g.fillRect(x-1.5,0,3,H);});
- $("mapR").textContent=`0 – ${(r.phys_hi/1048576).toFixed(0)} MB fiziksel adres`;
+ $("mapR").textContent=`0 – ${(r.phys_hi/1048576).toFixed(0)} MB fiziksel adres${r.limited?" (dökümün yalnızca bu kısmı tarandı)":""}${r.regions?" · sarı: taranan bölgeler":""}`;
  $("mapK").textContent=`Doğrulanan anahtar yapısı (${r.findings.length} yapı = ${r.unique_keys} farklı anahtar)`;}
 function vname(v){return {enc:"şifreleme çizelgesi",enc_bswap:"şifreleme çizelgesi (ters bayt sırası)",dec:"çözme çizelgesi",dec_bswap:"çözme çizelgesi (ters bayt sırası)",state:"ChaCha20 durum matrisi"}[v]||v;}
 function table(r){if(!r.findings.length){$("tbl").innerHTML='<div class="empty">Doğrulanan anahtar yok.</div>';return;}
@@ -451,7 +526,7 @@ function pick(i){const f=R.findings[i];document.querySelectorAll("tr.f").forEach
   `<div class="hint">Kırmızı baytlar çürümüş bellekte farklıydı; gösterilen değer anahtar çizelgesinden hesaplanan doğru değerdir (fareyle üzerine gelin).${f.algo==="chacha20"?" ChaCha20'de anahtar çizelgesi olmadığından tek kopyada anahtar bitleri doğrulanamaz; yalnızca &quot;expand 32-byte k&quot; sabiti ve birden çok kopya varsa çoğunluk oyu düzeltir.":""}</div><div class="grid">${cells}</div>`;}
 function known(r){if(!r.known){$("known").innerHTML='<span class="mut">Bu döküm için bilinen anahtar listesi yok (labels/ ya da manifests/ dosyası bulunamadı).</span>';return;}
  const n=r.known.filter(k=>k.recovered).length;
- let h=`<div style="font-size:22px;font-weight:700" class="${n===r.known.length?"ok":""}">${n} / ${r.known.length}</div><div class="mut" style="margin-bottom:8px">ekilmiş anahtar tam kurtarıldı${r.known.some(k=>k.near_bits!=null)?" · ≈: yer bulundu, bitler tek kopyadan düzeltilemedi":""}</div><table>`;
+ let h=`<div style="font-size:22px;font-weight:700" class="${n===r.known.length?"ok":""}">${n} / ${r.known.length}</div><div class="mut" style="margin-bottom:8px">${r.limited?"taranan bölgedeki ":""}bilinen anahtar tam kurtarıldı${r.known_out?` · ${r.known_out} anahtar taranmayan bölgede`:""}${r.known.some(k=>k.near_bits!=null)?" · ≈: yer bulundu, bitler tek kopyadan düzeltilemedi":""}</div><table>`;
  r.known.forEach(k=>{h+=`<tr><td><span class="tag ${esc(k.algo)}">${esc(k.algo)}</span></td><td class="mono">${esc(k.key.slice(0,24))}…</td><td>${k.recovered?'<span class="ok">✓</span>':k.near_bits!=null?`<span style="color:var(--warn)">≈ ${k.near_bits} bit</span>`:'<span class="bad">✗</span>'}</td></tr>`;});
  $("known").innerHTML=h+"</table>"+(r.findings.some(f=>!f.match&&f.near_bits==null)?'<div class="hint">Listede olmayan bulgu: bilinen anahtar listesinde olmayan ama doğrulamadan geçen gerçek bir yapı (ör. çekirdeğin kendi ChaCha20 RNG durumu).</div>':"");}
 </script></body></html>
