@@ -21,7 +21,7 @@ Two-stage hybrid recovery of AES-128, AES-256 and ChaCha20 keys from RAM images 
 - [x] E2 false positives on external memory images, NIST CFReDS (`experiments/e2_harici.py`)
 - Future work: E5 key reconstruction for heavy decay
 
-Turkish run guide: `docs/EGITIM_VE_TEST.md`. Smoke test without real data: `scripts/make_demo_data.py`.
+Turkish run guide: `docs/EGITIM_VE_TEST.md`. Browser demo for presentations: `python scripts/arayuz.py --model <stage1.joblib> [--data <data dir>]`. Smoke test without real data: `scripts/make_demo_data.py`.
 
 ## Setup
     pip install -e '.[dev]'
